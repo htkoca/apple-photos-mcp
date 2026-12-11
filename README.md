@@ -35,21 +35,21 @@ The AI assistant communicates with this server, which uses [osxphotos](https://g
 
 ```text
 /plugin marketplace add htkoca/apple-photos-mcp
-/plugin install apple-photos@apple-photos-htkoca
+/plugin install apple-photos-mcp@apple-photos-mcp
 ```
 
 ### Codex
 
 ```bash
 codex plugin marketplace add htkoca/apple-photos-mcp
-codex plugin add apple-photos@apple-photos-htkoca
+codex plugin add apple-photos-mcp@apple-photos-mcp
 ```
 
 ### Grok Build
 
 ```bash
 grok plugin marketplace add htkoca/apple-photos-mcp
-grok plugin install apple-photos --trust
+grok plugin install apple-photos-mcp@apple-photos-mcp --trust
 ```
 
 In the Grok Build app, choose **From GitHub Repository** in **Customize**, enter `https://github.com/htkoca/apple-photos-mcp`, and install **Apple Photos**.

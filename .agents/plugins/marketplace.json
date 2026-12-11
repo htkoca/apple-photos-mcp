@@ -1,11 +1,11 @@
 {
-  "name": "apple-photos-htkoca",
+  "name": "apple-photos-mcp",
   "interface": {
     "displayName": "Apple Photos MCP by Tony Ko"
   },
   "plugins": [
     {
-      "name": "apple-photos",
+      "name": "apple-photos-mcp",
       "version": "2.2.3",
       "source": {
         "source": "local",
