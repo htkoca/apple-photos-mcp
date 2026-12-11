@@ -7,7 +7,7 @@ Thank you for your interest in contributing! This document provides guidelines f
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/sweetrb/apple-photos-mcp.git
+   git clone https://github.com/htkoca/apple-photos-mcp.git
    cd apple-photos-mcp
    ```
 
@@ -94,7 +94,7 @@ Review time is the bottleneck here, so a few ground rules keep it moving:
 ## What CI requires of your PR
 
 - **A version bump + CHANGELOG entry for shipped code.** If your PR changes shipped bytes — `src/**` (excluding tests), the runtime `dependencies` in `package.json`, `requirements.txt`, or the committed `build/` bundle — bump the version at least a patch (`pnpm version patch --no-git-tag-version`) and add a CHANGELOG.md entry in the same PR. The `require-version-bump` check fails the PR otherwise (docs-only and test-only PRs are exempt), and also rejects a bump to a version that is already published on npm.
-- **A rebuilt, committed `build/index.js`.** Run `pnpm run build` and commit the bundle alongside your source changes — CI rebuilds and fails on any byte difference, and separately boots the committed bundle standalone on Node 20.
+- **A rebuilt, committed `build/index.js`.** Run `pnpm run build` and commit the bundle and the generated runtime in `plugin/` alongside your source changes — CI rebuilds and fails on any byte difference, and separately boots the committed bundle standalone on Node 20.
 - **Prettier-clean formatting** (`pnpm run format:check`) and a clean ESLint run (`pnpm run lint`).
 - **Green tests with coverage above the enforced thresholds** (`pnpm run test:coverage`), plus the integration suite (`pnpm run test:integration`).
 - **Plugin manifests in sync** — `node scripts/sync-plugin-version.mjs --check` must pass (`pnpm version` keeps them synced automatically).
@@ -107,11 +107,11 @@ When adding a new MCP tool:
 2. **Implement the method** in `src/services/photosManager.ts`.
 3. **Add the command** to the Python sidecar `src/utils/photos_reader.py`.
 4. **Add type definitions** in `src/types.ts`.
-5. **Write tests** and **update** `README.md` + `CHANGELOG.md`. If the skill guidance changed, edit `skills/apple-photos/SKILL.md` (the canonical copy) and run `pnpm run sync:skills` — the `codex/` and `.antigravity-plugin/` copies are generated from it and CI fails if they drift.
+5. **Write tests** and **update** `README.md` + `CHANGELOG.md`. If the skill guidance changed, edit `skills/apple-photos/SKILL.md` (the canonical copy) and run `pnpm run sync:skills` — the `plugin/` and `.antigravity-plugin/` copies are generated from it and CI fails if they drift.
 
 ## Sidecar Guidelines
 
-- All Photos access goes through the Python sidecar (`photos_reader.py`). Reads use `osxphotos` against the library database; the opt-in write commands use `photoscript` → AppleScript → Photos.app — see [`docs/WRITE-BACKEND.md`](https://github.com/sweetrb/apple-photos-mcp/blob/main/docs/WRITE-BACKEND.md); don't collapse the split.
+- All Photos access goes through the Python sidecar (`photos_reader.py`). Reads use `osxphotos` against the library database; the opt-in write commands use `photoscript` → AppleScript → Photos.app — see [`docs/WRITE-BACKEND.md`](https://github.com/htkoca/apple-photos-mcp/blob/main/docs/WRITE-BACKEND.md); don't collapse the split.
 - New write tools sit behind the `APPLE_PHOTOS_MCP_ENABLE_WRITES` gate (`src/utils/writeGate.ts`) and omit the `library` parameter (writes always target the library open in Photos.app).
 - Surface sidecar failures as the JSON `{"error": ...}` envelope; keep stdout pure JSON.
 - Permission/Full-Disk-Access failures should point users at the `doctor` tool and the remediation in `docs/FULL-DISK-ACCESS.md`.

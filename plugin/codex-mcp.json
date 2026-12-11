@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "apple-photos": {
+      "command": "node",
+      "args": [
+        "build/index.js"
+      ],
+      "cwd": "."
+    }
+  }
+}

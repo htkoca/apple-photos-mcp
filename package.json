@@ -1,6 +1,6 @@
 {
   "name": "apple-photos-mcp",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "packageManager": "pnpm@11.9.0",
   "description": "MCP server for Apple Photos - query, search, export, and inspect the macOS Photos library via Claude and other AI assistants, plus opt-in album/metadata write tools (read-only by default)",
   "type": "module",
@@ -19,7 +19,7 @@
   ],
   "scripts": {
     "setup": "bash scripts/setup.sh",
-    "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=build/index.js --banner:js=\"import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);\"",
+    "build": "pnpm run build:server && node scripts/sync-plugin-runtime.mjs",
     "start": "node build/index.js",
     "dev": "tsc --watch",
     "lint": "eslint src",
@@ -33,9 +33,10 @@
     "test:coverage": "vitest run --coverage",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:all": "vitest run && vitest run --config vitest.integration.config.ts",
-    "version": "node scripts/sync-plugin-version.mjs && git add .claude-plugin .agents/plugins codex .antigravity-plugin",
+    "version": "node scripts/sync-plugin-version.mjs && node scripts/sync-plugin-runtime.mjs && git add .claude-plugin .agents/plugins .grok-plugin .cursor-plugin plugin .antigravity-plugin",
     "prepublishOnly": "pnpm run lint && pnpm test && pnpm run build",
-    "prepare": "node -e \"const fs=require('fs');const ua=process.env.npm_config_user_agent||'';if(fs.existsSync('.git')&&!ua.startsWith('pnpm')){console.error('\\nThis repo uses pnpm. npm/yarn resolve dependencies off-lockfile and the committed bundle will mismatch CI.\\n\\n  corepack enable && pnpm install --frozen-lockfile\\n');process.exit(1)}\" && (husky; pnpm run build)"
+    "prepare": "node -e \"const fs=require('fs');const ua=process.env.npm_config_user_agent||'';if(fs.existsSync('.git')&&!ua.startsWith('pnpm')){console.error('\\nThis repo uses pnpm. npm/yarn resolve dependencies off-lockfile and the committed bundle will mismatch CI.\\n\\n  corepack enable && pnpm install --frozen-lockfile\\n');process.exit(1)}\" && (husky; pnpm run build:server)",
+    "build:server": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=build/index.js --banner:js=\"import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);\""
   },
   "volta": {
     "node": "24.17.0"
@@ -50,15 +51,18 @@
     "osxphotos",
     "model-context-protocol"
   ],
-  "author": "Rob Sweet <rob@superiortech.io>",
+  "author": {
+    "name": "Tony Ko",
+    "url": "https://github.com/htkoca"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sweetrb/apple-photos-mcp.git"
+    "url": "git+https://github.com/htkoca/apple-photos-mcp.git"
   },
-  "homepage": "https://github.com/sweetrb/apple-photos-mcp#readme",
+  "homepage": "https://github.com/htkoca/apple-photos-mcp#readme",
   "bugs": {
-    "url": "https://github.com/sweetrb/apple-photos-mcp/issues"
+    "url": "https://github.com/htkoca/apple-photos-mcp/issues"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -93,5 +97,11 @@
       "eslint --fix",
       "prettier --write"
     ]
-  }
+  },
+  "contributors": [
+    {
+      "name": "Rob Sweet",
+      "url": "https://github.com/sweetrb"
+    }
+  ]
 }

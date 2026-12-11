@@ -10,13 +10,11 @@ const packageJson = readJson("package.json");
 const version = packageJson.version;
 const mismatches = [];
 
-updateJson(".claude-plugin/plugin.json", (data) => {
-  data.version = version;
-});
-
-updateJson("codex/.codex-plugin/plugin.json", (data) => {
-  data.version = version;
-});
+for (const host of ["claude", "codex", "cursor", "grok"]) {
+  updateJson(`plugin/.${host}-plugin/plugin.json`, (data) => {
+    data.version = version;
+  });
+}
 
 updateJson(".claude-plugin/marketplace.json", (data) => {
   data.version = version;
@@ -27,13 +25,19 @@ updateJson(".claude-plugin/marketplace.json", (data) => {
   }
 });
 
-updateJson(".agents/plugins/marketplace.json", (data) => {
-  for (const plugin of data.plugins ?? []) {
-    if (plugin.name === "apple-photos") {
-      plugin.version = version;
+for (const path of [
+  ".agents/plugins/marketplace.json",
+  ".cursor-plugin/marketplace.json",
+  ".grok-plugin/marketplace.json",
+]) {
+  updateJson(path, (data) => {
+    for (const plugin of data.plugins ?? []) {
+      if (plugin.name === "apple-photos") {
+        plugin.version = version;
+      }
     }
-  }
-});
+  });
+}
 
 updateJson(".antigravity-plugin/plugin.json", (data) => {
   data.version = version;
@@ -54,6 +58,10 @@ if (check && mismatches.length > 0) {
   }
   console.error("Run: node scripts/sync-plugin-version.mjs");
   process.exit(1);
+}
+
+if (check) {
+  await import("./sync-plugin-runtime.mjs");
 }
 
 function readJson(relativePath) {

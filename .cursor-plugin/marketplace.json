@@ -1,0 +1,22 @@
+{
+  "name": "apple-photos-htkoca",
+  "owner": {
+    "name": "Tony Ko"
+  },
+  "plugins": [
+    {
+      "name": "apple-photos",
+      "version": "2.2.3",
+      "description": "Search, inspect, and export from the macOS Apple Photos library.",
+      "author": {
+        "name": "Tony Ko",
+        "url": "https://github.com/htkoca"
+      },
+      "homepage": "https://github.com/htkoca/apple-photos-mcp",
+      "repository": "https://github.com/htkoca/apple-photos-mcp",
+      "license": "MIT",
+      "source": "./plugin",
+      "category": "Productivity"
+    }
+  ]
+}

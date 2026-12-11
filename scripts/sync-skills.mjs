@@ -1,7 +1,7 @@
 // Root skills/ is the canonical copy; the per-surface duplicates
-// (codex/skills/, .antigravity-plugin/skills/) are generated from it and must
-// never be edited directly. (.agents/plugins/marketplace.json sources ./codex,
-// so syncing codex covers every other surface.)
+// (plugin/skills/, .antigravity-plugin/skills/) are generated from it and must
+// never be edited directly. (.agents/plugins/marketplace.json sources ./plugin,
+// so all three marketplaces share the copy in plugin/.)
 //
 //   node scripts/sync-skills.mjs          overwrite the copies from skills/
 //   node scripts/sync-skills.mjs --check  exit 1 on any drift (CI gate)
@@ -13,7 +13,7 @@ import path from "node:path";
 
 const root = process.cwd();
 const CANONICAL = "skills";
-const TARGETS = ["codex/skills", ".antigravity-plugin/skills"];
+const TARGETS = ["plugin/skills", ".antigravity-plugin/skills"];
 
 const check = process.argv.includes("--check");
 const canonicalFiles = listFiles(path.join(root, CANONICAL));

@@ -8,6 +8,8 @@ node_modules/
 !build/
 build/*
 !build/index.js
+!/plugin/build/
+!/plugin/build/index.js
 
 *.js.map
 *.d.ts.map

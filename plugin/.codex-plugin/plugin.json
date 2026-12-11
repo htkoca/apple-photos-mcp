@@ -1,13 +1,13 @@
 {
   "name": "apple-photos",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "description": "Query and export from the macOS Apple Photos library via osxphotos - search by date/album/keyword/person, list albums and folders, fetch metadata, export originals or edited photos, and (opt-in via APPLE_PHOTOS_MCP_ENABLE_WRITES=1) organize albums and set titles/keywords/favorites (macOS only).",
   "author": {
-    "name": "Rob Sweet",
-    "email": "rob@superiortech.io"
+    "name": "Tony Ko",
+    "url": "https://github.com/htkoca"
   },
-  "homepage": "https://github.com/sweetrb/apple-photos-mcp#readme",
-  "repository": "https://github.com/sweetrb/apple-photos-mcp",
+  "homepage": "https://github.com/htkoca/apple-photos-mcp",
+  "repository": "https://github.com/htkoca/apple-photos-mcp",
   "license": "MIT",
   "keywords": [
     "mcp",
@@ -18,19 +18,19 @@
     "photos"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
+  "mcpServers": "./codex-mcp.json",
   "interface": {
     "displayName": "Apple Photos",
     "shortDescription": "Query, inspect, and export from the macOS Apple Photos library.",
-    "longDescription": "A macOS-only Apple Photos connector for Codex that uses the apple-photos-mcp server (backed by osxphotos) to query the Photos library by date, album, keyword, person, or favorite/hidden flags; list albums, folders, keywords, and persons; fetch full photo metadata; and export originals or edited versions to a directory. Read-only against the library, with diagnostics support.",
-    "developerName": "Rob Sweet",
+    "longDescription": "A macOS-only Apple Photos connector for Codex that uses the apple-photos-mcp server (backed by osxphotos) to query the Photos library by date, album, keyword, person, or favorite/hidden flags; list albums, folders, keywords, and persons; fetch full photo metadata; and export originals or edited versions to a directory. Library changes require opt-in. Includes diagnostics.",
+    "developerName": "Tony Ko",
     "category": "Productivity",
     "capabilities": [
       "MCP Servers",
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/sweetrb/apple-photos-mcp#readme",
+    "websiteURL": "https://github.com/htkoca/apple-photos-mcp",
     "defaultPrompt": [
       "Find all my photos from our trip to Spain in 2023.",
       "How many photos do I have and what are my top keywords?",

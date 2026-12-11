@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [2.2.3] - 2026-12-10
+
+- Added marketplace installs for Claude Code, Codex, and Grok Build from the Tony Ko fork.
+- Bundled the same local MCP server with each plugin.
+
 ## [2.2.2] - 2026-12-10
 ### Changed
 - **`osxphotos` pin bumped `0.78.1` → `0.78.2`** (Dependabot #144). Sidecar verified against a real 33,262-item library on the 0.78.2 wheel: `health`, `library-info` and `query` all return clean JSON on stdout with an empty stderr.

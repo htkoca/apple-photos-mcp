@@ -2,17 +2,13 @@
 
 A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that enables AI assistants like Claude to query, search, export, and inspect the macOS Apple Photos library — plus opt-in album and metadata write tools — backed by the [osxphotos](https://github.com/RhetTbull/osxphotos) library.
 
-[![npm version](https://img.shields.io/npm/v/apple-photos-mcp)](https://www.npmjs.com/package/apple-photos-mcp)
-[![npm downloads](https://img.shields.io/npm/dm/apple-photos-mcp)](https://www.npmjs.com/package/apple-photos-mcp)
-[![node](https://img.shields.io/node/v/apple-photos-mcp)](https://www.npmjs.com/package/apple-photos-mcp)
-[![CI](https://github.com/sweetrb/apple-photos-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/sweetrb/apple-photos-mcp/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/sweetrb/apple-photos-mcp/badge)](https://scorecard.dev/viewer/?uri=github.com/sweetrb/apple-photos-mcp)
+[![CI](https://github.com/htkoca/apple-photos-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/htkoca/apple-photos-mcp/actions/workflows/ci.yml)
 [![platform: macOS](https://img.shields.io/badge/platform-macOS-111?logo=apple&logoColor=white)](https://www.apple.com/macos/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MCP](https://img.shields.io/badge/MCP-server-blue)](https://modelcontextprotocol.io)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sweetrb/apple-photos-mcp/main/codex/assets/screenshot.png" alt="Apple Photos MCP — search, browse, and export the macOS Photos library from Codex, Claude, and other AI assistants" width="680">
+  <img src="https://raw.githubusercontent.com/htkoca/apple-photos-mcp/main/plugin/assets/screenshot.png" alt="Apple Photos MCP — search, browse, and export the macOS Photos library from Codex, Claude, and other AI assistants" width="680">
 </p>
 
 > **Read-only by default.** Out of the box the library is never modified — exports write files to a directory you choose, nothing more. A set of **opt-in [write tools](#write-tools-opt-in)** (albums, titles, descriptions, keywords, favorites, dates, imports — never deletion) unlocks only when you explicitly set `APPLE_PHOTOS_MCP_ENABLE_WRITES=1`; without that flag, 2.x behaves exactly like the read-only 1.x releases.
@@ -31,57 +27,38 @@ This server acts as a bridge between AI assistants and Apple Photos. Once config
 - "Tell me everything about photo UUID ABC-123" — including EXIF camera data
 - With [writes enabled](#write-tools-opt-in): "File these into a Trailcam album", "Tag them all `deer`", "Favorite the best one and caption it"
 
-The AI assistant communicates with this server, which uses [osxphotos](https://github.com/RhetTbull/osxphotos) to read the Photos library SQLite database directly. All data stays local on your machine.
+The AI assistant communicates with this server, which uses [osxphotos](https://github.com/RhetTbull/osxphotos) to read the Photos library SQLite database directly. The server runs locally and returns requested photos and metadata to your MCP client.
 
 ## Quick Start
 
-### Using Claude Code (Easiest)
+### Claude Code
 
-If you're using [Claude Code](https://claude.com/product/claude-code) (in Terminal or VS Code), just ask Claude to install it:
-
+```text
+/plugin marketplace add htkoca/apple-photos-mcp
+/plugin install apple-photos@apple-photos-htkoca
 ```
-Install the sweetrb/apple-photos-mcp MCP server so you can help me query my Apple Photos library
-```
 
-Claude will handle the installation and configuration automatically. Or register it yourself with one deterministic command:
+### Codex
 
 ```bash
-claude mcp add apple-photos -s user -- npx -y apple-photos-mcp
+codex plugin marketplace add htkoca/apple-photos-mcp
+codex plugin add apple-photos@apple-photos-htkoca
 ```
 
-The Python `osxphotos` dependency installs **automatically on first use** (a one-time, ~minute-long setup), so the only manual step is granting Full Disk Access — see [Requirements](#requirements) below.
-
-### Using the Plugin Marketplace
-
-Install as a Claude Code plugin for automatic configuration and enhanced AI behavior:
+### Grok Build
 
 ```bash
-/plugin marketplace add sweetrb/apple-photos-mcp
-/plugin install apple-photos
+grok plugin marketplace add htkoca/apple-photos-mcp
+grok plugin install apple-photos --trust
 ```
 
-This method also installs a **skill** that teaches Claude when and how to use Apple Photos effectively.
+In the Grok Build app, choose **From GitHub Repository** in **Customize**, enter `https://github.com/htkoca/apple-photos-mcp`, and install **Apple Photos**.
 
-A few things to know about the plugin install:
-
-- The plugin is a git clone under `~/.claude/plugins/marketplaces/apple-photos-mcp/`, and the server runs straight from that clone (no build step needed).
-- The **first tool call auto-bootstraps a Python venv** with `osxphotos` *inside that clone* — a one-time, ~minute-long setup that requires **Python 3.11+ on your PATH** (stock macOS ships 3.9; `brew install python@3.12`).
-- **Full Disk Access must be granted to the HOST app** running Claude Code (Terminal, iTerm, VS Code, Claude Desktop) — see [Requirements](#requirements) below.
-
-### Using the Codex Marketplace
-
-The same plugin is available for Codex. Add the marketplace and install the plugin:
-
-```bash
-codex plugin marketplace add sweetrb/apple-photos-mcp
-codex plugin add apple-photos@apple-photos-mcp
-```
-
-The Codex plugin runs the published `apple-photos-mcp` server through `npx` and ships the same Apple Photos skill, so behavior matches the Claude Code plugin. Because the server is a Python-sidecar (osxphotos) server, the first tool call after an `npx` launch auto-bootstraps a project-local Python venv with `osxphotos` (a one-time, ~minute-long setup), and the host process still needs Full Disk Access — see [Requirements](#requirements) below.
+Each plugin ships the same Apple Photos skill and bundled MCP server. Reload plugins or start a new session after installation. The first tool call installs the Python dependencies into a virtual environment inside the installed plugin. Give the host app **Full Disk Access** to read the Photos library. See [Requirements](#requirements).
 
 ### Other Hosts (Hermes, Antigravity)
 
-Two more hosts can run the same `apple-photos` MCP server (`npx -y apple-photos-mcp`). As a Python-sidecar (osxphotos) server it also needs Full Disk Access; see [Requirements](#requirements).
+Hermes and Antigravity can run the upstream npm package with `npx -y apple-photos-mcp`. As a Python-sidecar (osxphotos) server it also needs Full Disk Access; see [Requirements](#requirements).
 
 - **[Hermes Agent](https://hermes-agent.nousresearch.com/)** (NousResearch) — Hermes has no plugin/marketplace drop-in, so there is nothing in this repo to install from. Register the server with the CLI:
 
@@ -99,11 +76,11 @@ Two more hosts can run the same `apple-photos` MCP server (`npx -y apple-photos-
   ```
 
   Restart your Hermes session afterward so the tools load.
-- **[Antigravity](https://antigravity.google/)** (Google) — add the server entry from [`.antigravity-plugin/mcp_config.json`](https://github.com/sweetrb/apple-photos-mcp/blob/main/.antigravity-plugin/mcp_config.json) to `~/.gemini/config/mcp_config.json` (or via Antigravity's MCP settings).
+- **[Antigravity](https://antigravity.google/)** (Google) — add the server entry from [`.antigravity-plugin/mcp_config.json`](https://github.com/htkoca/apple-photos-mcp/blob/main/.antigravity-plugin/mcp_config.json) to `~/.gemini/config/mcp_config.json` (or via Antigravity's MCP settings).
 
 ### Manual Installation
 
-**1. Install the server:**
+**1. Install the upstream npm package:**
 ```bash
 npm install -g apple-photos-mcp
 ```
@@ -141,7 +118,7 @@ Auto-setup needs Python 3, `pip`, and network access. If any are missing — or 
 - **Node.js 20+** - Required for the MCP server
 - **Python 3.11+** - The server uses [osxphotos](https://github.com/RhetTbull/osxphotos) under the hood and **installs it automatically on first use** into a project-local venv (one-time, ~a minute). You only need Python 3.11+, `pip`, and a network connection available. osxphotos requires Python ≥ 3.10 and the date filters need 3.11; macOS ships 3.9, so install a newer Python first (e.g. `brew install python@3.12`). Pre-warm it with `pnpm run setup` if you'd rather not wait on the first call.
 - **Apple Photos** - Must have a Photos library (default location: `~/Pictures/Photos Library.photoslibrary`)
-- **Full Disk Access** - The Photos library lives in a protected directory. The host app needs Full Disk Access — see [below](#full-disk-access) and the [Full Disk Access Setup Guide](https://github.com/sweetrb/apple-photos-mcp/blob/main/docs/FULL-DISK-ACCESS.md).
+- **Full Disk Access** - The Photos library lives in a protected directory. The host app needs Full Disk Access — see [below](#full-disk-access) and the [Full Disk Access Setup Guide](https://github.com/htkoca/apple-photos-mcp/blob/main/docs/FULL-DISK-ACCESS.md).
 
 ## Features
 
@@ -233,7 +210,7 @@ The write tools stay **registered** even while disabled (MCP clients cache the t
 - **Explicit targets only.** Every write takes explicit UUIDs, names, or file paths — there are no wildcard/all-photos operations, and every target is validated to exist before anything is modified (unknown UUIDs come back as clear errors or per-UUID `notFound` lists; import source paths must exist under the same allowlist roots as export).
 - **Bounded batches.** Album operations and `set-location` accept at most 100 UUIDs per call; imports at most 50 files.
 - **Reversible by design.** Metadata writes echo before/after values so an agent can revert; `set-keywords` uses union semantics (read-merge-write) so keywords you don't mention are never clobbered; album adds are idempotent; `set-photo-date` and `set-location` are **dry runs by default** — they write nothing until you pass `dryRun: false`, and always echo before/after so an applied change can be reverted.
-- **The mechanism:** writes drive **Photos.app via AppleScript** (the [photoscript](https://github.com/RhetTbull/photoscript) library). Photos is launched if it isn't running, and macOS asks for **Automation permission** for the host app with a one-time system prompt on the first write. Writes always target the library **currently open in Photos.app** (normally the system library) — the `library` parameter of the read tools does not apply. (Reads, by contrast, go through osxphotos straight to the Photos database — fast and prompt-free. Why writes *can't* use that same path — and why osxphotos/PhotoKit aren't an escape from AppleScript — is spelled out in [docs/WRITE-BACKEND.md](https://github.com/sweetrb/apple-photos-mcp/blob/main/docs/WRITE-BACKEND.md).)
+- **The mechanism:** writes drive **Photos.app via AppleScript** (the [photoscript](https://github.com/RhetTbull/photoscript) library). Photos is launched if it isn't running, and macOS asks for **Automation permission** for the host app with a one-time system prompt on the first write. Writes always target the library **currently open in Photos.app** (normally the system library) — the `library` parameter of the read tools does not apply. (Reads, by contrast, go through osxphotos straight to the Photos database — fast and prompt-free. Why writes *can't* use that same path — and why osxphotos/PhotoKit aren't an escape from AppleScript — is spelled out in [docs/WRITE-BACKEND.md](https://github.com/htkoca/apple-photos-mcp/blob/main/docs/WRITE-BACKEND.md).)
 - **One quirk to know:** Photos' AppleScript dictionary has no "remove from album" verb, so `remove-from-album` **rebuilds the album** (same name, remaining photos): the album's UUID changes (the response reports old and new) and any custom manual sort order is lost.
 
 ---
@@ -282,7 +259,7 @@ High-level stats about the Photos library.
 
 Search the library with combinable filters. Returns photo summaries with UUIDs — use `get-photo` for full details on a specific match.
 
-For the full filter syntax — accepted date forms, AND/OR combination semantics, exact-vs-substring matching, result ordering, and what is **not** filterable — see the **[Query Guide](https://github.com/sweetrb/apple-photos-mcp/blob/main/docs/QUERY-GUIDE.md)**.
+For the full filter syntax — accepted date forms, AND/OR combination semantics, exact-vs-substring matching, result ordering, and what is **not** filterable — see the **[Query Guide](https://github.com/htkoca/apple-photos-mcp/blob/main/docs/QUERY-GUIDE.md)**.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -677,7 +654,7 @@ Import image/video files from disk into the Photos library, optionally straight 
 
 ## Usage Patterns
 
-Getting `query` filters right (date forms, AND/OR semantics, exact-match rules, ordering, paging) is covered in the **[Query Guide](https://github.com/sweetrb/apple-photos-mcp/blob/main/docs/QUERY-GUIDE.md)**.
+Getting `query` filters right (date forms, AND/OR semantics, exact-match rules, ordering, paging) is covered in the **[Query Guide](https://github.com/htkoca/apple-photos-mcp/blob/main/docs/QUERY-GUIDE.md)**.
 
 ### Basic Workflow
 
@@ -838,7 +815,7 @@ npm install -g apple-photos-mcp
 ### From Source (with Project-Local venv)
 
 ```bash
-git clone https://github.com/sweetrb/apple-photos-mcp.git
+git clone https://github.com/htkoca/apple-photos-mcp.git
 cd apple-photos-mcp
 pnpm install
 pnpm run setup   # OPTIONAL — pre-builds ./venv with osxphotos; otherwise it's built on first use
@@ -847,7 +824,7 @@ pnpm run build
 
 The `pnpm run setup` step is optional: if you skip it, the server auto-bootstraps the venv on the first tool call (one-time, ~a minute). Running it ahead of time just avoids that first-call delay.
 
-You can also install straight from GitHub with `npm install -g github:sweetrb/apple-photos-mcp` — but this builds from source at install time (requires pnpm), so prefer the registry install above unless you specifically want an unreleased commit.
+You can also install straight from GitHub with `npm install -g github:htkoca/apple-photos-mcp` — but this builds from source at install time (requires pnpm), so prefer the registry install above unless you specifically want an unreleased commit.
 
 If installed from source, use this configuration:
 ```json
@@ -881,7 +858,7 @@ The entrypoint is written as:
 
 `CLAUDE_PROJECT_DIR` is the variable Claude Code injects into a project/user-scoped server's environment, and it resolves to the repo root. **You must launch `claude` from inside the repo** for this to work — the bare `.` fallback is only a last resort and is *not* reliable, because it resolves against the launching process's working directory, not the repo.
 
-> **Why not `${CLAUDE_PLUGIN_ROOT}`?** `CLAUDE_PLUGIN_ROOT` is set **only** for marketplace plugin installs, never for a project-scope clone, so it can't drive the clone workflow. Conversely, a plugin install can't use `CLAUDE_PROJECT_DIR` (in a plugin, that points at the *user's* project, not the plugin's own directory). Claude Code does **not** support nested defaults like `${CLAUDE_PLUGIN_ROOT:-${CLAUDE_PROJECT_DIR:-.}}`, so a single entrypoint string cannot serve both contexts. The two distribution paths are therefore decoupled: the **plugin** carries its own MCP config in `.claude-plugin/plugin.json` (using `${CLAUDE_PLUGIN_ROOT}`), while the root `.mcp.json` is dedicated to the **clone** workflow (using `${CLAUDE_PROJECT_DIR:-.}`). Because `plugin.json` declares its own `mcpServers`, the plugin does not also auto-load the root `.mcp.json`, so there is no double-registration.
+The repository’s root `.mcp.json` uses `${CLAUDE_PROJECT_DIR:-.}` for local development. The marketplace package uses its own `plugin/.mcp.json` with `${CLAUDE_PLUGIN_ROOT}`, so it launches the bundled server from the installed plugin directory.
 
 > **Heads-up on scope precedence:** project-scope (`.mcp.json`) outranks user-scope. If you *also* have an `apple-photos` entry registered at user scope (e.g. an absolute path in `~/.claude.json`), the project-scope entry wins and the user-scope one is ignored entirely. Pick one — for local development on this repo, the project-scope `.mcp.json` is the intended source. To pin a specific local build instead, register it at **local** scope (`claude mcp add apple-photos -s local -- node /abs/path/build/index.js`), which outranks project scope.
 
@@ -907,7 +884,7 @@ The Photos library SQLite database lives in a protected directory (`~/Pictures/P
 
 Run the **`doctor`** tool — it explicitly reports the **Full Disk Access** check (alongside the Python interpreter version, osxphotos install, and library readability) as ok / warn / fail, so it's the best way to confirm the grant took effect. `health-check` and `library-info` also work as a quick smoke test.
 
-For the full why-and-how walkthrough, see the [Full Disk Access Setup Guide](https://github.com/sweetrb/apple-photos-mcp/blob/main/docs/FULL-DISK-ACCESS.md).
+For the full why-and-how walkthrough, see the [Full Disk Access Setup Guide](https://github.com/htkoca/apple-photos-mcp/blob/main/docs/FULL-DISK-ACCESS.md).
 
 ### Without Full Disk Access
 
@@ -995,7 +972,7 @@ This is the same TS + Python-sidecar pattern used by [apple-numbers-mcp](https:/
 
 ## Known Limitations
 
-For the full rundown — read-only scope, iCloud export caveats, face/album behavior, and library lag — see **[docs/LIMITATIONS.md](https://github.com/sweetrb/apple-photos-mcp/blob/main/docs/LIMITATIONS.md)**. For what `query` can and cannot filter by (and how), see **[docs/QUERY-GUIDE.md](https://github.com/sweetrb/apple-photos-mcp/blob/main/docs/QUERY-GUIDE.md)**. The summary below is the quick version.
+For the full rundown — read-only scope, iCloud export caveats, face/album behavior, and library lag — see **[docs/LIMITATIONS.md](https://github.com/htkoca/apple-photos-mcp/blob/main/docs/LIMITATIONS.md)**. For what `query` can and cannot filter by (and how), see **[docs/QUERY-GUIDE.md](https://github.com/htkoca/apple-photos-mcp/blob/main/docs/QUERY-GUIDE.md)**. The summary below is the quick version.
 
 | Limitation | Reason |
 |------------|--------|
@@ -1100,13 +1077,17 @@ A software consulting, contracting, and development company.
 - Email: rob@superiortech.io
 - GitHub: [@sweetrb](https://github.com/sweetrb)
 
+## Developers
+
+[Tony Ko (@htkoca)](https://github.com/htkoca) maintains this fork. [Rob Sweet (@sweetrb)](https://github.com/sweetrb) created and maintains the [original Apple Photos MCP server](https://github.com/sweetrb/apple-photos-mcp).
+
 ## License
 
-MIT License - see [LICENSE](https://github.com/sweetrb/apple-photos-mcp/blob/main/LICENSE) for details. This project is not affiliated with Apple Inc. or the [osxphotos](https://github.com/RhetTbull/osxphotos) project.
+MIT License - see [LICENSE](https://github.com/htkoca/apple-photos-mcp/blob/main/LICENSE) for details. This project is not affiliated with Apple Inc. or the [osxphotos](https://github.com/RhetTbull/osxphotos) project.
 
 ## Contributing
 
-Contributions are welcome! Please open an issue or PR at [github.com/sweetrb/apple-photos-mcp](https://github.com/sweetrb/apple-photos-mcp).
+Contributions are welcome! Please open an issue or PR at [github.com/htkoca/apple-photos-mcp](https://github.com/htkoca/apple-photos-mcp).
 
 ## Related Projects
 
@@ -1119,4 +1100,4 @@ Part of a family of macOS MCP servers:
 
 ## Recurring macOS permission prompts
 
-If macOS keeps re-prompting for Full Disk Access or Automation for `node` (often after a `brew upgrade`), see [docs/NODE-RUNTIME-AND-TCC-PERMISSIONS.md](https://github.com/sweetrb/apple-photos-mcp/blob/main/docs/NODE-RUNTIME-AND-TCC-PERMISSIONS.md) — the fix is to run this server under the official, Developer-ID-signed Node so the grant survives Node updates.
+If macOS keeps re-prompting for Full Disk Access or Automation for `node` (often after a `brew upgrade`), see [docs/NODE-RUNTIME-AND-TCC-PERMISSIONS.md](https://github.com/htkoca/apple-photos-mcp/blob/main/docs/NODE-RUNTIME-AND-TCC-PERMISSIONS.md) — the fix is to run this server under the official, Developer-ID-signed Node so the grant survives Node updates.
