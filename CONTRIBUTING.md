@@ -93,7 +93,7 @@ Review time is the bottleneck here, so a few ground rules keep it moving:
 
 ## What CI requires of your PR
 
-- **A version bump + CHANGELOG entry for shipped code.** If your PR changes shipped bytes — `src/**` (excluding tests), the runtime `dependencies` in `package.json`, `requirements.txt`, or the committed `build/` bundle — bump the version at least a patch (`pnpm version patch --no-git-tag-version`) and add a CHANGELOG.md entry in the same PR. The `require-version-bump` check fails the PR otherwise (docs-only and test-only PRs are exempt), and also rejects a bump to a version that is already published on npm.
+- **A version bump and changelog entry for shipped code.** Follow the [versioning rules](AGENTS.md#versioning). The `require-version-bump` check verifies the PR diff, changelog history, and npm version availability.
 - **A rebuilt, committed `build/index.js`.** Run `pnpm run build` and commit the bundle and the generated runtime in `plugin/` alongside your source changes — CI rebuilds and fails on any byte difference, and separately boots the committed bundle standalone on Node 20.
 - **Prettier-clean formatting** (`pnpm run format:check`) and a clean ESLint run (`pnpm run lint`).
 - **Green tests with coverage above the enforced thresholds** (`pnpm run test:coverage`), plus the integration suite (`pnpm run test:integration`).
