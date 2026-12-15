@@ -56,27 +56,28 @@ In the Grok Build app, choose **From GitHub Repository** in **Customize**, enter
 
 Each plugin ships the same Apple Photos skill and bundled MCP server. Reload plugins or start a new session after installation. The first tool call installs the Python dependencies into a virtual environment inside the installed plugin. Give the host app **Full Disk Access** to read the Photos library. See [Requirements](#requirements).
 
-### Other Hosts (Hermes, Antigravity)
+### Hermes Agent
 
-Hermes and Antigravity can run the upstream npm package with `npx -y apple-photos-mcp`. As a Python-sidecar (osxphotos) server it also needs Full Disk Access; see [Requirements](#requirements).
+```bash
+hermes plugins install htkoca/apple-photos-mcp/plugin --no-enable
+hermes plugins enable apple-photos-mcp
+```
 
-- **[Hermes Agent](https://hermes-agent.nousresearch.com/)** (NousResearch) — Hermes has no plugin/marketplace drop-in, so there is nothing in this repo to install from. Register the server with the CLI:
+Run Hermes on the Mac that hosts the Photos library. Make sure its process can find Node.js and Python on `PATH` and has [Full Disk Access](#full-disk-access). Start a new session, ask Hermes to load `apple-photos-mcp:apple-photos`, and run the Apple Photos `doctor` tool to check setup.
 
-  ```bash
-  hermes mcp add apple-photos --command npx --args -y apple-photos-mcp
-  ```
+The plugin uses the bundled server and skill. The server reads the local Photos library and installs Python dependencies on first use. Hermes can pass requested photos and metadata to its configured model. Hermes asks for approval before using this server's tools. Library edits also require [explicit opt-in](#write-tools-opt-in). Use the server's [JSON config file](#configuration-file-when-the-host-strips-env) for persistent settings.
 
-  Or add it to `~/.hermes/config.yaml` by hand:
+For an MCP-only setup, register the npm package, then start a new session.
 
-  ```yaml
-  mcp_servers:
-    apple-photos:
-      command: npx
-      args: ["-y", "apple-photos-mcp"]
-  ```
+```bash
+hermes mcp add apple-photos -- npx -y apple-photos-mcp
+```
 
-  Restart your Hermes session afterward so the tools load.
-- **[Antigravity](https://antigravity.google/)** (Google) — add the server entry from [`.antigravity-plugin/mcp_config.json`](https://github.com/htkoca/apple-photos-mcp/blob/main/.antigravity-plugin/mcp_config.json) to `~/.gemini/config/mcp_config.json` (or via Antigravity's MCP settings).
+A [Hermes Marketplace listing](https://hermesagent.com/docs/developer-guide/plugins/catalog-submission) requires upstream review of a published commit pinned to the `plugin` subdirectory.
+
+### Antigravity
+
+Add the server entry from [`.antigravity-plugin/mcp_config.json`](.antigravity-plugin/mcp_config.json) to `~/.gemini/config/mcp_config.json` or add it in Antigravity's MCP settings.
 
 ### Manual Installation
 

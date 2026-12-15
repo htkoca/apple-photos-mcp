@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "apple-photos-mcp",
+  "version": "2.2.3",
+  "description": "Search, inspect, and export from the macOS Apple Photos library. Library edits require opt-in.",
+  "author": {
+    "name": "Tony Ko",
+    "url": "https://github.com/htkoca"
+  },
+  "homepage": "https://github.com/htkoca/apple-photos-mcp",
+  "repository": "https://github.com/htkoca/apple-photos-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "macos",
+    "apple-photos"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "apple-photos": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

@@ -16,6 +16,10 @@ for (const host of ["claude", "codex", "cursor", "grok"]) {
   });
 }
 
+updateJson("plugin/plugin.json", (data) => {
+  data.version = version;
+});
+
 updateJson(".claude-plugin/marketplace.json", (data) => {
   data.version = version;
   for (const plugin of data.plugins ?? []) {
