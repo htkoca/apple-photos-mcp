@@ -1,9 +1,10 @@
 {
   "name": "apple-photos-mcp",
-  "version": "2.2.5",
+  "displayName": "Apple Photos MCP",
+  "version": "2.2.6",
   "description": "Search, inspect, and export from the macOS Apple Photos library.",
   "author": {
-    "name": "Tony Ko",
+    "name": "Tony Ko and Rob Sweet",
     "url": "https://github.com/htkoca"
   },
   "homepage": "https://github.com/htkoca/apple-photos-mcp",

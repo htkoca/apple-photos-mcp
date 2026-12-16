@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [2.2.6] - 2026-12-16
+
+- Set the Grok Build display name to Apple Photos MCP and credit original author Rob Sweet in the plugin metadata.
+
 ## [2.2.5] - 2026-12-16
 
 - Rename the bundled skill to Apple Photos.
