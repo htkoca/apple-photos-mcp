@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [2.2.5] - 2026-12-16
+
+- Rename the bundled skill to Apple Photos.
+
 ## [2.2.4] - 2026-12-16
 
 - Use Apple Photos MCP as the marketplace and plugin display name.

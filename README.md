@@ -52,7 +52,7 @@ grok plugin marketplace add htkoca/apple-photos-mcp
 grok plugin install apple-photos-mcp@apple-photos-mcp --trust
 ```
 
-In the Grok Build app, choose **From GitHub Repository** in **Customize**, enter `https://github.com/htkoca/apple-photos-mcp`, and install **Apple Photos**.
+In the Grok Build app, choose **From GitHub Repository** in **Customize**, enter `https://github.com/htkoca/apple-photos-mcp`, and install **Apple Photos MCP**.
 
 Each plugin ships the same Apple Photos skill and bundled MCP server. Reload plugins or start a new session after installation. The first tool call installs the Python dependencies into a virtual environment inside the installed plugin. Give the host app **Full Disk Access** to read the Photos library. See [Requirements](#requirements).
 
