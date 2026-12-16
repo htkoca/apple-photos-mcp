@@ -23,7 +23,7 @@ updateJson("plugin/plugin.json", (data) => {
 updateJson(".claude-plugin/marketplace.json", (data) => {
   data.version = version;
   for (const plugin of data.plugins ?? []) {
-    if (plugin.name === "apple-photos") {
+    if (plugin.name === packageJson.name) {
       plugin.version = version;
     }
   }
@@ -36,7 +36,7 @@ for (const path of [
 ]) {
   updateJson(path, (data) => {
     for (const plugin of data.plugins ?? []) {
-      if (plugin.name === "apple-photos") {
+      if (plugin.name === packageJson.name) {
         plugin.version = version;
       }
     }
@@ -49,7 +49,7 @@ updateJson(".antigravity-plugin/plugin.json", (data) => {
 
 updateJson(".antigravity-plugin/marketplace.json", (data) => {
   for (const plugin of data.plugins ?? []) {
-    if (plugin.name === "apple-photos") {
+    if (plugin.name === packageJson.name) {
       plugin.version = version;
     }
   }

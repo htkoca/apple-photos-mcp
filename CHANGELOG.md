@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [2.2.4] - 2026-12-16
+
+- Use Apple Photos MCP as the marketplace and plugin display name.
+
 ## [2.2.3] - 2026-12-10
 
 - Added marketplace installs for Claude Code, Codex, and Grok Build from the Tony Ko fork.

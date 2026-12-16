@@ -1,12 +1,12 @@
 {
   "name": "apple-photos-mcp",
   "interface": {
-    "displayName": "Apple Photos MCP by Tony Ko"
+    "displayName": "Apple Photos MCP"
   },
   "plugins": [
     {
       "name": "apple-photos-mcp",
-      "version": "2.2.3",
+      "version": "2.2.4",
       "source": {
         "source": "local",
         "path": "./plugin"

@@ -7,14 +7,14 @@
   "plugins": [
     {
       "name": "apple-photos-mcp",
-      "version": "2.2.3",
+      "version": "2.2.4",
       "description": "Query and export from the macOS Apple Photos library via osxphotos - search by date/album/keyword/person, list albums and folders, fetch metadata, export originals or edited photos, and (opt-in via APPLE_PHOTOS_MCP_ENABLE_WRITES=1) organize albums and set titles/keywords/favorites (macOS only).",
       "source": {
         "source": "local",
         "path": "."
       },
       "category": "productivity",
-      "displayName": "Apple Photos",
+      "displayName": "Apple Photos MCP",
       "author": {
         "name": "Tony Ko",
         "url": "https://github.com/htkoca"

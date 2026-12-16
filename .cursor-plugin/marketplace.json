@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "apple-photos-mcp",
-      "version": "2.2.3",
+      "version": "2.2.4",
       "description": "Search, inspect, and export from the macOS Apple Photos library.",
       "author": {
         "name": "Tony Ko",
